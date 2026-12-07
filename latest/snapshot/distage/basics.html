@@ -459,7 +459,7 @@ def HelloByeModule = new ModuleDef {
 <pre class="prettyprint"><code class="language-scala">import distage.{Activation, Injector, Roots}
 
 val injector = Injector[Task]()
-// injector: Injector[Task] = izumi.distage.InjectorDefaultImpl@6e4f7226
+// injector: Injector[Task] = izumi.distage.InjectorDefaultImpl@6f16b13f
 
 val plan = injector.plan(HelloByeModule, Roots.target[HelloByeApp], Activation.empty).getOrThrow()
 // plan: Plan = 1: {type.MdocSession::MdocApp1::Byer} BindingOrigin((basics.md:87)) := call(π:Constructor(): MdocSession::MdocApp1::PrintByer[32m) {}
@@ -477,7 +477,7 @@ val plan = injector.plan(HelloByeModule, Roots.target[HelloByeApp], Activation.e
 // Interpret into a Lifecycle value
 
 val resource = injector.produce(plan)
-// resource: Lifecycle[Task, Locator] = izumi.functional.lifecycle.LifecycleMethodImpls$$anon$2@f2ce6fb
+// resource: Lifecycle[Task, Locator] = izumi.functional.lifecycle.LifecycleMethodImpls$$anon$2@599bacbb
 
 // Use the object graph:
 // After `.use` exits, all objects will be deallocated,
@@ -487,12 +487,12 @@ val effect = resource.use {
   objects =&gt;
     objects.get[HelloByeApp].run
 }
-// effect: ZIO[Any, Throwable, Unit] = DynamicNoBox(izumi.functional.quasi.QuasiPrimitivesFromBIO.bracket$$anonfun$1(QuasiIO.scala:384),1,zio.ZIO$$$Lambda/0x00007fff7d1d6768@79e443b4)
+// effect: ZIO[Any, Throwable, Unit] = DynamicNoBox(izumi.functional.quasi.QuasiPrimitivesFromBIO.bracket$$anonfun$1(QuasiIO.scala:384),1,zio.ZIO$$$Lambda/0x00007fff7d1e8000@1eddbcf0)
 
 // Run the resulting program
 
 val runner = UnsafeRun2.createZIO()
-// runner: ZIORunner[Any] = izumi.functional.bio.UnsafeRun2$ZIORunner@3c510623
+// runner: ZIORunner[Any] = izumi.functional.bio.UnsafeRun2$ZIORunner@39fde791
 
 runner.unsafeRun(effect)
 // What&#39;s your name?
@@ -751,14 +751,14 @@ val dbResource = Resource.make(
     println(&quot;Connecting to DB!&quot;)
     new DBConnection
 })(release = _ =&gt; IO(println(&quot;Disconnecting DB&quot;)))
-// dbResource: Resource[IO, DBConnection] = Allocate(cats.effect.kernel.Resource$$$Lambda/0x00007fff7d2b6130@2589984)
+// dbResource: Resource[IO, DBConnection] = Allocate(cats.effect.kernel.Resource$$$Lambda/0x00007fff7d2c4328@669791b6)
 
 val mqResource = Resource.make(
   acquire = IO {
    println(&quot;Connecting to Message Queue!&quot;)
    new MessageQueueConnection
 })(release = _ =&gt; IO(println(&quot;Disconnecting Message Queue&quot;)))
-// mqResource: Resource[IO, MessageQueueConnection] = Allocate(cats.effect.kernel.Resource$$$Lambda/0x00007fff7d2b6130@61acdf53)
+// mqResource: Resource[IO, MessageQueueConnection] = Allocate(cats.effect.kernel.Resource$$$Lambda/0x00007fff7d2c4328@2a832483)
 
 class MyApp(
   db: DBConnection,
@@ -782,7 +782,7 @@ val objectGraphResource = {
   Injector[IO]()
     .produce(module, Roots.target[MyApp])
 }
-// objectGraphResource: Lifecycle[[A &gt;: Nothing &lt;: Any] =&gt;&gt; IO[A], Locator] = izumi.functional.lifecycle.LifecycleMethodImpls$$anon$2@736e63f5
+// objectGraphResource: Lifecycle[[A &gt;: Nothing &lt;: Any] =&gt;&gt; IO[A], Locator] = izumi.functional.lifecycle.LifecycleMethodImpls$$anon$2@81f8c4e
 
 objectGraphResource
   .use(_.get[MyApp].run)
@@ -823,7 +823,7 @@ val closedInit = Injector()
       init
 }
 // true
-// closedInit: Init = repl.MdocSession$MdocApp21$Init@3ffbd48b
+// closedInit: Init = repl.MdocSession$MdocApp21$Init@cf7ca6
 
 println(closedInit.initialized)
 // false
@@ -927,7 +927,7 @@ val catsEffectHello = polymorphicHelloWorld[cats.effect.IO]
 //val monixHello = polymorphicHelloWorld[monix.eval.Task]
 
 val zioHello = polymorphicHelloWorld[zio.IO[Throwable, _]]
-// zioHello: ZIO[Any, Throwable, Unit] = DynamicNoBox(izumi.functional.quasi.QuasiPrimitivesFromBIO.bracket$$anonfun$1(QuasiIO.scala:384),1,zio.ZIO$$$Lambda/0x00007fff7d1d6768@23234006)
+// zioHello: ZIO[Any, Throwable, Unit] = DynamicNoBox(izumi.functional.quasi.QuasiPrimitivesFromBIO.bracket$$anonfun$1(QuasiIO.scala:384),1,zio.ZIO$$$Lambda/0x00007fff7d1e8000@22f9de16)
 
 //val monixBioHello = polymorphicHelloWorld[monix.bio.IO[Throwable, _]]
 </code></pre>
@@ -1003,7 +1003,7 @@ object AppModule extends ModuleDef {
 // wire the graph and get the app
 
 val app = Injector().produceGet[App](AppModule).unsafeGet()
-// app: App = repl.MdocSession$MdocApp26$App$Impl@42e52e30
+// app: App = repl.MdocSession$MdocApp26$App$Impl@4007a1c2
 
 // check how it works
 
@@ -1153,12 +1153,12 @@ val io = Injector[Task]()
         res2 &lt;- kv.get(&quot;apple&quot;)
       } yield res1 + res2
   }
-// io: ZIO[Any, Throwable, String] = DynamicNoBox(izumi.functional.quasi.QuasiPrimitivesFromBIO.bracket$$anonfun$1(QuasiIO.scala:384),1,zio.ZIO$$$Lambda/0x00007fff7d1d6768@50211945)
+// io: ZIO[Any, Throwable, String] = DynamicNoBox(izumi.functional.quasi.QuasiPrimitivesFromBIO.bracket$$anonfun$1(QuasiIO.scala:384),1,zio.ZIO$$$Lambda/0x00007fff7d1e8000@3d0b8e3d)
 
 import izumi.functional.bio.UnsafeRun2
 
 val runtime = UnsafeRun2.createZIO()
-// runtime: ZIORunner[Any] = izumi.functional.bio.UnsafeRun2$ZIORunner@567481d9
+// runtime: ZIORunner[Any] = izumi.functional.bio.UnsafeRun2$ZIORunner@2d955452
 
 runtime.unsafeRun(io)
 // res38: String = pieipad
@@ -1227,10 +1227,10 @@ trait World {
 // using service functions from everywhere
 
 val hello: URIO[Hello, String] = ZIO.serviceWithZIO(_.hello)
-// hello: ZIO[Hello, Nothing, String] = Stateful(repl.MdocSession.MdocApp39.hello(basics.md:985),zio.FiberRef$unsafe$PatchFiber$$Lambda/0x00007fff7d22ab40@2bffee46)
+// hello: ZIO[Hello, Nothing, String] = Stateful(repl.MdocSession.MdocApp39.hello(basics.md:985),zio.FiberRef$unsafe$PatchFiber$$Lambda/0x00007fff7d23c1e0@c90914b)
 
 val world: URIO[World, String] = ZIO.serviceWithZIO(_.world)
-// world: ZIO[World, Nothing, String] = Stateful(repl.MdocSession.MdocApp39.world(basics.md:989),zio.FiberRef$unsafe$PatchFiber$$Lambda/0x00007fff7d22ab40@45182118)
+// world: ZIO[World, Nothing, String] = Stateful(repl.MdocSession.MdocApp39.world(basics.md:989),zio.FiberRef$unsafe$PatchFiber$$Lambda/0x00007fff7d23c1e0@5d08cc30)
 
 // service implementations
 
@@ -1243,7 +1243,7 @@ val makeHello = {
     val hello = ZIO.succeed(&quot;Hello&quot;)
   }
 }
-// makeHello: ZIO[Scope, IOException, Hello] = FlatMap(repl.MdocSession.MdocApp39.makeHello(basics.md:1000),DynamicNoBox(repl.MdocSession.MdocApp39.makeHello(basics.md:997),1,zio.ZIO$$Lambda/0x00007fff7d319f28@34ab6f87),zio.ZIO$$Lambda/0x00007fff7d22c160@5346a0bd)
+// makeHello: ZIO[Scope, IOException, Hello] = FlatMap(repl.MdocSession.MdocApp39.makeHello(basics.md:1000),DynamicNoBox(repl.MdocSession.MdocApp39.makeHello(basics.md:997),1,zio.ZIO$$Lambda/0x00007fff7d32c2c0@13e412fc),zio.ZIO$$Lambda/0x00007fff7d23d800@30a497b0)
 
 val makeWorld = {
   for {
@@ -1252,7 +1252,7 @@ val makeWorld = {
     val world = counter.get.map(c =&gt; if (c &lt; 1) &quot;World&quot; else &quot;THE World&quot;)
   }
 }
-// makeWorld: ZIO[Any, Nothing, World] = FlatMap(repl.MdocSession.MdocApp39.makeWorld(basics.md:1010),Sync(repl.MdocSession.MdocApp39.makeWorld(basics.md:1007),zio.Ref$$$Lambda/0x00007fff7d312050@35fe1369),zio.ZIO$$Lambda/0x00007fff7d22c160@40cb492a)
+// makeWorld: ZIO[Any, Nothing, World] = FlatMap(repl.MdocSession.MdocApp39.makeWorld(basics.md:1010),Sync(repl.MdocSession.MdocApp39.makeWorld(basics.md:1007),zio.Ref$$$Lambda/0x00007fff7d3244d8@188455c3),zio.ZIO$$Lambda/0x00007fff7d23d800@77756a6)
 
 // the main function
 
@@ -1263,7 +1263,7 @@ val turboFunctionalHelloWorld: RIO[Hello with World, Unit] = {
     _     &lt;- Console.print(s&quot;$hello $world&quot;)
   } yield ()
 }
-// turboFunctionalHelloWorld: ZIO[Hello &amp; World, Throwable, Unit] = FlatMap(repl.MdocSession.MdocApp39.turboFunctionalHelloWorld(basics.md:1020),Stateful(repl.MdocSession.MdocApp39.hello(basics.md:985),zio.FiberRef$unsafe$PatchFiber$$Lambda/0x00007fff7d22ab40@2bffee46),repl.MdocSession$MdocApp39$$Lambda/0x00007fff7d320000@2ec20bc2)
+// turboFunctionalHelloWorld: ZIO[Hello &amp; World, Throwable, Unit] = FlatMap(repl.MdocSession.MdocApp39.turboFunctionalHelloWorld(basics.md:1020),Stateful(repl.MdocSession.MdocApp39.hello(basics.md:985),zio.FiberRef$unsafe$PatchFiber$$Lambda/0x00007fff7d23c1e0@c90914b),repl.MdocSession$MdocApp39$$Lambda/0x00007fff7d330000@aa7e04c)
 
 def module = new ModuleDef {
   make[Hello].fromZIOEnv(makeHello)
@@ -1273,12 +1273,12 @@ def module = new ModuleDef {
 
 val main = Injector[Task]()
   .produceRun[Unit](module)((_: Unit) =&gt; ZIO.unit)
-// main: ZIO[Any, Throwable, Unit] = DynamicNoBox(izumi.functional.quasi.QuasiPrimitivesFromBIO.bracket$$anonfun$1(QuasiIO.scala:384),1,zio.ZIO$$$Lambda/0x00007fff7d1d6768@1af7f253)
+// main: ZIO[Any, Throwable, Unit] = DynamicNoBox(izumi.functional.quasi.QuasiPrimitivesFromBIO.bracket$$anonfun$1(QuasiIO.scala:384),1,zio.ZIO$$$Lambda/0x00007fff7d1e8000@551f00d5)
 
 import izumi.functional.bio.UnsafeRun2
 
 val runtime = UnsafeRun2.createZIO()
-// runtime: ZIORunner[Any] = izumi.functional.bio.UnsafeRun2$ZIORunner@7520fa2a
+// runtime: ZIORunner[Any] = izumi.functional.bio.UnsafeRun2$ZIORunner@6ceeffe6
 
 runtime.unsafeRun(main)
 // Creating Enterprise Hellower...
@@ -1697,7 +1697,7 @@ def module[F[+_, +_]: TagKK] = new ModuleDef {
 import izumi.functional.bio.UnsafeRun2
 
 val runner = UnsafeRun2.createZIO()
-// runner: ZIORunner[Any] = izumi.functional.bio.UnsafeRun2$ZIORunner@3a89e65b
+// runner: ZIORunner[Any] = izumi.functional.bio.UnsafeRun2$ZIORunner@269afb0d
 
 val result = runner.unsafeRun {
   Injector[zio.Task]()
@@ -1706,14 +1706,14 @@ val result = runner.unsafeRun {
         petStoreAPI.buyPetAPI(Pets.arnoldId, 100)
     }
 }
-// I 2026-12-07T10:23:29.657 (basics.md:1509)  …oreRepository$.Impl.findPet [1030:Thread-636] requestId=RequestId(a692bbfc-abe0-419f-b42e-747b03eca144) 
-//     Looking up pet_id=PetId(ad80823a-726c-4df5-831a-91a9f373cc2f)
-// I 2026-12-07T10:23:29.671 (basics.md:1511)  …oreRepository$.Impl.findPet [1030:Thread-636] requestId=RequestId(a692bbfc-abe0-419f-b42e-747b03eca144) 
+// I 2026-12-07T10:29:51.363 (basics.md:1509)  …oreRepository$.Impl.findPet [1031:Thread-636] requestId=RequestId(ad98904b-b1d8-4c21-a8e4-ef9a8b12f4f0) 
+//     Looking up pet_id=PetId(444f7726-156b-4102-801b-16f6baea129b)
+// I 2026-12-07T10:29:51.379 (basics.md:1511)  …oreRepository$.Impl.findPet [1031:Thread-636] requestId=RequestId(ad98904b-b1d8-4c21-a8e4-ef9a8b12f4f0) 
 //     Got maybe_pet=Some(Pet(Arnold,Dog,99))
-// I 2026-12-07T10:23:29.677 (basics.md:1518)  …eRepository$.Impl.removePet [1030:Thread-636] requestId=RequestId(a692bbfc-abe0-419f-b42e-747b03eca144) 
-//     Tried to remove pet_id=PetId(ad80823a-726c-4df5-831a-91a9f373cc2f), success=true
-// I 2026-12-07T10:23:29.680 (basics.md:1484)  …etStoreBusinessLogic.buyPet [1030:Thread-636] requestId=RequestId(a692bbfc-abe0-419f-b42e-747b03eca144) 
-//     Successfully bought pet=Pet(Arnold,Dog,99) with pet_id=PetId(ad80823a-726c-4df5-831a-91a9f373cc2f) for payment=100! overpaid=1
+// I 2026-12-07T10:29:51.386 (basics.md:1518)  …eRepository$.Impl.removePet [1031:Thread-636] requestId=RequestId(ad98904b-b1d8-4c21-a8e4-ef9a8b12f4f0) 
+//     Tried to remove pet_id=PetId(444f7726-156b-4102-801b-16f6baea129b), success=true
+// I 2026-12-07T10:29:51.389 (basics.md:1484)  …etStoreBusinessLogic.buyPet [1031:Thread-636] requestId=RequestId(ad98904b-b1d8-4c21-a8e4-ef9a8b12f4f0) 
+//     Successfully bought pet=Pet(Arnold,Dog,99) with pet_id=PetId(444f7726-156b-4102-801b-16f6baea129b) for payment=100! overpaid=1
 // result: Either[TransactionFailure, Pet] = Right(
 //   Pet(name = &quot;Arnold&quot;, species = &quot;Dog&quot;, price = 99)
 // )
@@ -1799,7 +1799,7 @@ def SyncProgram[F[_]: TagK]: Module = ProgramModule[F] ++ SyncInterpreters[F]
 val objectsLifecycle: Lifecycle[IO, Locator] = {
   Injector[IO]().produce(SyncProgram[IO], Roots.target[TaglessProgram[IO]])
 }
-// objectsLifecycle: Lifecycle[[A &gt;: Nothing &lt;: Any] =&gt;&gt; IO[A], Locator] = izumi.functional.lifecycle.LifecycleMethodImpls$$anon$2@4dfcf1dc
+// objectsLifecycle: Lifecycle[[A &gt;: Nothing &lt;: Any] =&gt;&gt; IO[A], Locator] = izumi.functional.lifecycle.LifecycleMethodImpls$$anon$2@44696fa1
 
 // run
 
@@ -1847,10 +1847,10 @@ def chooseInterpreters(isDummy: Boolean): Lifecycle[Task, TaglessProgram[Task]] 
 import izumi.functional.bio.UnsafeRun2
 
 val runner: UnsafeRun2[zio.IO] = UnsafeRun2.createZIO()
-// runner: UnsafeRun2[IO] = izumi.functional.bio.UnsafeRun2$ZIORunner@b1cdd6f
+// runner: UnsafeRun2[IO] = izumi.functional.bio.UnsafeRun2$ZIORunner@47fd72c3
 
 val zioEffect: Task[Unit] = chooseInterpreters(isDummy = true).use(_.run)
-// zioEffect: ZIO[Any, Throwable, Unit] = DynamicNoBox(izumi.functional.quasi.QuasiPrimitivesFromBIO.bracket$$anonfun$1(QuasiIO.scala:384),1,zio.ZIO$$$Lambda/0x00007fff7d1d6768@196041bb)
+// zioEffect: ZIO[Any, Throwable, Unit] = DynamicNoBox(izumi.functional.quasi.QuasiPrimitivesFromBIO.bracket$$anonfun$1(QuasiIO.scala:384),1,zio.ZIO$$$Lambda/0x00007fff7d1e8000@cb5c9f3)
 
 runner.unsafeRun(zioEffect)
 // awesomesauce!
